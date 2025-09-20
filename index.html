@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>SafeWater's Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f7f7f7; margin:0; padding:0; display:flex; flex-direction:column; height:100vh; }
+    header { background:#0077ff; color:white; padding:1rem; text-align:center; }
+    main { flex:1; padding:1rem; overflow:auto; }
+    .chat { display:flex; flex-direction:column; gap:8px; max-width:800px; margin:0 auto; }
+    .msg { padding:10px 14px; border-radius:10px; max-width:70%; }
+    .user { background:#d1eaff; align-self:flex-end; }
+    .ia { background:#eeeeee; align-self:flex-start; }
+    .controls { display:flex; gap:8px; max-width:800px; margin: 12px auto; }
+    input[type="text"]{ flex:1; padding:10px; font-size:1rem; }
+    button{ padding:10px 14px; background:#0077ff; color:white; border:none; cursor:pointer; }
+    textarea { width:100%; height:80px; padding:10px; }
+  </style>
+</head>
+<body>
+  <header><h1>WABOT</h1></header>
+  <main>
+    <div class="chat" id="chat"></div>
+
+    <div class="controls">
+      <input id="pergunta" type="text" placeholder="Digite sua pergunta..." />
+      <button onclick="enviar()">Enviar</button>
+    </div>
+
+  </main>
+
+  <script>
+     async function enviar() {
+      const input = document.getElementById("pergunta");
+      const chat = document.getElementById("chat");
+      const pergunta = input.value.trim();
+      if (!pergunta) return;
+      const pdiv = document.createElement("div"); pdiv.className="msg user"; pdiv.textContent = pergunta;
+      chat.appendChild(pdiv);
+      input.value = "";
+      const res = await fetch(`/perguntar?q=${encodeURIComponent(pergunta)}`);
+      const data = await res.json();
+      const rdiv = document.createElement("div"); rdiv.className="msg ia"; rdiv.textContent = data.resposta;
+      chat.appendChild(rdiv);
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>

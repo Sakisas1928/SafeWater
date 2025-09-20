@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+sentence-transformers
+faiss-cpu
+transformers
+torch
+python-multipart
